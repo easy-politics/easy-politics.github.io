@@ -1,0 +1,8 @@
+*
+!index.html
+!days.json
+!publish.py
+!README.md
+!.gitignore
+!img/
+!img/*.jpg

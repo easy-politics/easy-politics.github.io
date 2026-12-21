@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>오늘의 정치 읽기</title>
+<meta name="claude:search" content="한국 정치 뉴스를 처음 보는 사람을 위한 뉴스 앱. 날짜별로 큰 사진의 머리기사와 뉴스 카드를 보여주고, 누르면 쉬운 설명, 양쪽 주장, 배경, 용어, 기사 원문 링크가 있는 읽기 화면이 열린다. 흰 바탕에 국회 지붕의 옥색을 쓴 정치 뉴스 다이제스트, 뉴스 리더.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta property="og:url" content="https://easy-politics.github.io/">
+<meta property="og:image" content="https://easy-politics.github.io/img/assembly.jpg">
+<meta property="og:url" content="https://easy-politics.github.io/">
+<meta property="og:image" content="https://easy-politics.github.io/img/assembly.jpg">
+<meta property="og:title" content="오늘의 정치 읽기">
+<meta property="og:description" content="오늘 나온 정치 뉴스를 쉬운 말로 읽어요.">
+<meta name="description" content="오늘 나온 정치 뉴스를 쉬운 말로 읽어요.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1a18);--ink:light-dark(#12211e,#eaf3f0);--soft:light-dark(#566662,#a3b5b0);--dome:light-dark(#b9e0d1,#1f4a40);--tint:light-dark(#eaf5f0,#182a26);--line:light-dark(#d5e0dc,#2b403b);--acc:light-dark(#0a6b5a,#7fd6bf)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "Pretendard Variable",Pretendard,"Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere;overflow-x:clip}
+h1,h2,h3,p,figure,ul,ol,dl,dd{margin:0;padding:0}ul,ol{list-style:none}
+a{color:inherit;text-decoration:none}
+img{display:block;width:100%;height:100%;object-fit:cover}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px;border-radius:4px}
+h1:focus{outline:none}
+.w{max-width:1120px;margin:auto;padding-inline:20px}
+
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px}
+.brand{white-space:nowrap;font-weight:800;font-size:20px;letter-spacing:-.03em}
+.day{display:flex;align-items:center;gap:2px;font-weight:600;font-size:16px;white-space:nowrap}
+.day button{width:44px;height:44px;display:grid;place-items:center;border-radius:50%}
+.day button:hover:enabled{background:var(--tint)}.day button:disabled{opacity:.25;cursor:default}
+.day svg,.back svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+
+.note{color:var(--soft);font-size:14px;line-height:1.5;padding-bottom:14px}
+.lead{position:relative;display:block;height:clamp(420px,62vh,600px);overflow:hidden;border-radius:20px;background:#12211e;color:#fff}
+.lead .ph{position:absolute;inset:0}
+.lead::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(6,20,17,.92),rgba(6,20,17,.62) 42%,rgba(6,20,17,0) 78%)}
+.lead div.tx{position:absolute;z-index:1;inset:auto 0 0;padding:clamp(22px,4vw,44px)}
+.lead h2{font-size:clamp(30px,5vw,50px);line-height:1.18;font-weight:800;letter-spacing:-.045em;max-width:17em;text-wrap:balance}
+.lead p{margin-top:14px;font-size:clamp(16px,1.8vw,19px);line-height:1.6;max-width:36em;color:#e2eeea}
+
+.news{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 28px;margin-top:44px}
+.news .ph{aspect-ratio:16/10;border-radius:14px;overflow:hidden;background:var(--dome)}
+.news h2{margin-top:16px;font-size:24px;line-height:1.36;font-weight:750;letter-spacing:-.035em;text-wrap:pretty}
+.news p{margin-top:8px;color:var(--soft);font-size:16px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.news a:hover h2,.src a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.nopic{height:100%;display:grid;place-items:center;padding:16px;background:#1f4a40;color:#b9e0d1;font-weight:800;font-size:clamp(20px,4vw,40px);letter-spacing:-.04em;text-align:center;line-height:1.2}
+
+.next{background:var(--dome);margin-top:64px;padding-block:44px 48px}
+.next h2,.art h2{font-size:22px;font-weight:800;letter-spacing:-.03em;line-height:1.4}
+.next li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px;padding-block:12px;border-top:1px solid color-mix(in srgb,var(--ink) 18%,transparent)}
+.next ol{margin-top:14px}.next b{font-weight:800}
+footer{padding-block:28px 48px;color:var(--soft);font-size:14px}
+
+.art{max-width:720px;margin:auto;padding:0 20px 72px}
+.back{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-weight:600}
+.art h1{font-size:clamp(30px,5.4vw,44px);line-height:1.22;font-weight:800;letter-spacing:-.045em;margin:14px 0 24px;text-wrap:balance}
+.art figure .ph{aspect-ratio:16/9;border-radius:16px;overflow:hidden}
+figcaption{margin-top:8px;font-size:13px;color:var(--soft)}figcaption a{text-decoration:underline}
+.easy{font-size:20px;line-height:1.75;font-weight:500;margin-top:28px;letter-spacing:-.01em}
+.art h2{margin:44px 0 12px}
+.sides{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.sides>:only-child{grid-column:1/-1}
+.sides div{background:var(--tint);border-radius:14px;padding:20px}
+.sides b{display:block;font-weight:800;font-size:18px;margin-bottom:6px;letter-spacing:-.02em}
+dt{font-weight:750;margin-top:14px}dt:first-child{margin-top:0}dd{color:var(--soft)}
+.ask{margin-top:44px;background:var(--dome);border-radius:16px;padding:24px;font-size:19px;font-weight:650;line-height:1.6;letter-spacing:-.02em}
+.src li{border-top:1px solid var(--line)}.src li:last-child{border-bottom:1px solid var(--line)}
+.src a{display:block;padding:14px 0}.src b{font-weight:650}.src span{display:block;color:var(--soft);font-size:14px}
+.msg{padding-block:80px;color:var(--soft)}.msg a{color:var(--acc);text-decoration:underline;font-weight:600}
+
+@media(max-width:640px){
+ .home>.w.top{padding-inline:0}.lead{border-radius:0;height:min(68vh,520px)}
+ .bar{min-height:58px;gap:4px}.day{margin-right:-12px}.brand{font-size:18px}.day{font-size:15px}
+ .news{grid-template-columns:minmax(0,1fr);gap:0;margin-top:8px}
+ .news a{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:4px 16px;padding-block:20px;border-bottom:1px solid var(--line)}
+ .news li:last-child a{border:0}
+ .news .ph{grid-column:2;grid-row:1/3;aspect-ratio:1;align-self:start;border-radius:12px}.nopic{font-size:18px;padding:8px}
+ .news h2{margin:0;font-size:19px;line-height:1.42}.news p{margin:0;font-size:15px}
+ .next{margin-top:28px}.sides{grid-template-columns:minmax(0,1fr)}
+ .art figure{margin-inline:-20px}.art figure .ph{border-radius:0}figcaption{padding-inline:20px}
+ .easy{font-size:18px}
+}
+</style>
+</head>
+<body>
+<header class="w bar"><a class="brand" href="#">오늘의 정치 읽기</a>
+<div class="day"><button id="prev" aria-label="이전 날" disabled><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><span id="date"></span><button id="next" aria-label="다음 날" disabled><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button></div></header>
+<p class="w note">AI가 기사를 읽고 정리해서 틀릴 수 있어요. 중요한 내용은 기사 원문으로 확인하세요.</p>
+<main id="main"><p class="w msg">뉴스를 불러오는 중이에요.</p></main>
+<script>
+{
+const $=s=>document.querySelector(s),main=$('#main');
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const arr=v=>Array.isArray(v)?v:[];
+const W='https://commons.wikimedia.org/wiki/File:';
+const PIC={
+ assembly:['국회의사당 앞 동상','Alain Seguin','CC BY-SA 3.0',W+'Korea-Seoul-Yeouido-National_Assembly_Building-08.jpg','50% 30%'],
+ supreme:['서울 서초동 대법원','서울연구원','CC BY 4.0',W+'Supreme_Court_of_Korea_(2020).jpg','50% 40%'],
+ concourt:['헌법재판소','Wei-Te Wong','CC BY-SA 2.0',W+'Constitutional_Court_of_Korea_(2015).jpg','50% 60%'],
+ bluehouse:['청와대','kallerna','CC BY-SA 4.0',W+'Blue_House_Seoul_3.jpg','50% 50%'],
+ bok:['한국은행 옛 본관','위키미디어 공용','퍼블릭 도메인',W+'Bank_of_Korea_20070103.jpg','40% 50%'],
+ soldier:['판문점의 한국군 병사','severin.stalder','CC BY-SA 3.0',W+'ROK_Soldier_in_Panmunjom.jpg','20% 70%'],
+ usfk:['2024년 을지 자유의 방패 연습에 참가한 유엔군사령부와 주한미군','미 육군 Joshua Holladay','퍼블릭 도메인',W+'United_Nations_Command_and_United_States_Forces_Korea_Participate_in_Ulchi_Freedom_Shield_2024_(8616515).jpg','60% 30%']};
+const RULE=[[/주한미군|한미|외교/,'usfk'],[/군대|부사관|병사|국방|병역/,'soldier'],[/한국은행|한은|금리/,'bok'],[/헌법재판|헌재|탄핵심판/,'concourt'],[/대법원|법원|판사|재판/,'supreme'],[/대통령|청와대/,'bluehouse'],[/국회|본회의|여야|국민의힘|민주당|법안/,'assembly']];
+const key=i=>i.img==='none'?null:Object.hasOwn(PIC,i.img)?i.img:(RULE.find(r=>r[0].test(i.title))||[])[1];
+const pic=i=>{const k=key(i);return `<div class="ph">${k?`<img src="img/${k}.jpg" alt="${esc(PIC[k][0])}" style="object-position:${PIC[k][4]}">`:`<div class="nopic">${esc(i.field)}</div>`}</div>`};
+const first=t=>String(t??'').match(/^.*?[.!?](?=\s|$)/)?.[0]||String(t??'');
+const long=s=>{const [y,m,d]=String(s).split('-').map(Number),x=new Date(y,m-1,d);return isNaN(x)?esc(s):`${m}월 ${d}일 (${'일월화수목금토'[x.getDay()]})`};
+const msg=t=>`<p class="w msg">${t}</p>`;
+
+let days=[],cur=0,open=null,y0=0;
+const home=d=>{const [a,...r]=arr(d.issues),L=n=>`#${esc(d.date)}-${n}`;
+ if(!a)return msg('이 날은 정리된 뉴스가 없어요.');
+ return `<div class="home"><div class="w top"><a class="lead" href="${L(1)}">${pic(a)}<div class="tx"><h2>${esc(a.title)}</h2><p>${esc(first(a.easy))}</p></div></a></div>
+ <ul class="w news">${r.map((i,n)=>`<li><a href="${L(n+2)}">${pic(i)}<h2>${esc(i.title)}</h2><p>${esc(first(i.easy))}</p></a></li>`).join('')}</ul>
+ ${arr(d.watch).length?`<section class="next"><div class="w"><h2>앞으로 볼 일정</h2><ol>${d.watch.map(w=>`<li><b>${esc(w.when)}</b><span>${esc(w.what)}</span></li>`).join('')}</ol></div></section>`:''}
+ <footer class="w">${d.time?esc(d.time)+' 업데이트. ':''}사진은 뉴스 현장이 아닌 자료 사진이에요.</footer></div>`};
+const article=i=>{const k=key(i),p=k&&PIC[k];
+ return `<article class="art"><a class="back" href="#"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg>뉴스 목록</a>
+ <h1 tabindex="-1">${esc(i.title)}</h1>
+ ${p?`<figure>${pic(i)}<figcaption>자료 사진: ${p[0]}. <a href="${p[3]}" target="_blank" rel="noopener">${p[1]}, ${p[2]}</a>, 크기 조정</figcaption></figure>`:''}
+ <p class="easy">${esc(i.easy)}</p>
+ ${arr(i.sides).length?`<h2>양쪽의 주장</h2><div class="sides">${i.sides.map(s=>`<div><b>${esc(s.who)}</b>${esc(s.says)}</div>`).join('')}</div>`:''}
+ <h2>왜 이런 일이 생겼을까</h2><p>${esc(i.background)}</p>
+ ${arr(i.terms).length?`<h2>낯선 말 풀이</h2><dl>${i.terms.map(t=>`<dt>${esc(t.w)}</dt><dd>${esc(t.d)}</dd>`).join('')}</dl>`:''}
+ ${i.question?`<p class="ask">${esc(i.question)}</p>`:''}
+ <h2>기사 원문과 현장 사진 보기</h2><ul class="src">${arr(i.sources).filter(s=>/^https:\/\//.test(s.url)).map(s=>`<li><a href="${esc(s.url)}" target="_blank" rel="noopener"><b>${esc(s.title)}</b><span>${esc(s.name)}</span></a></li>`).join('')}</ul></article>`};
+const draw=()=>{const d=days[cur];if(!d){main.innerHTML=msg('아직 정리된 뉴스가 없어요. 업데이트가 끝나면 여기에 나타나요.');return}
+ $('#date').textContent=long(d.date);$('#prev').disabled=cur>=days.length-1;$('#next').disabled=cur===0;
+ main.innerHTML=open?article(open):home(d)};
+const route=()=>{const m=location.hash.match(/^#(\d{4}-\d\d-\d\d)-(\d+)$/),was=open;
+ if(!was)y0=scrollY;open=null;
+ if(m){const n=days.findIndex(d=>d.date===m[1]);if(n>=0){cur=n;open=arr(days[n].issues)[m[2]-1]||null}}
+ draw();
+ if(open){scrollTo(0,0);main.querySelector('h1').focus({preventScroll:true})}else scrollTo(0,was?y0:0)};
+addEventListener('hashchange',route);
+const move=n=>{cur+=n;open=null;y0=0;if(location.hash.length>1)location.hash='';else{draw();scrollTo(0,0)}};
+$('#prev').onclick=()=>move(1);$('#next').onclick=()=>move(-1);
+
+let begun=false;
+const show=list=>{
+ const at=cur?days[cur]?.date:null,t=open?.title,od=open&&days[cur]?.date;
+ days=list;
+ if(!begun&&days.length){begun=true;route();return}
+ cur=Math.max(0,days.findIndex(d=>d.date===(od||at)));
+ if(open){const hit=arr(days[cur]?.issues).find(i=>i.title===t);if(hit)open=hit;return}
+ draw()};
+const fail=()=>{if(!days.length)main.innerHTML=msg(location.protocol==='file:'?'이건 컴퓨터에 저장된 원본 파일이라 뉴스가 보이지 않아요. <a href="https://claude.ai/artifact/4P5We8st3ZVsD6zgKAZJj6" target="_blank" rel="noopener">진짜 앱 열기</a>':window.claude?'뉴스를 불러오지 못했어요. claude.ai에 로그인했는지 확인하고 새로고침해 주세요.':'뉴스를 불러오지 못했어요. 인터넷 연결을 확인하고 새로고침해 주세요.')};
+(async()=>{
+ const timer=setTimeout(fail,15000);
+ try{
+  if(!window.claude){
+   const load=async()=>{const r=await fetch('days.json',{cache:'no-cache'});if(!r.ok)throw 0;show(await r.json());clearTimeout(timer)};
+   await load();
+   document.addEventListener('visibilitychange',()=>{if(!document.hidden)load().catch(()=>{})});
+   return}
+  const db=await window.claude.use?.('db');
+  if(!db){clearTimeout(timer);fail();return}
+  db.collection('days').orderBy('date','desc').limit(90).onSnapshot(s=>{clearTimeout(timer);show(s.docs.map(x=>x.data()))},()=>{clearTimeout(timer);fail()});
+ }catch{clearTimeout(timer);fail()}
+})();
+}
+</script>
+</body>
+</html>
